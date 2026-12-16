@@ -1,6 +1,5 @@
 package io.github.anjoismysign.blobdesign.director.manager;
 
-import io.github.anjoismysign.anjo.entities.Result;
 import io.github.anjoismysign.blobdesign.director.DesignManagerDirector;
 import io.github.anjoismysign.blobdesign.director.DesignObjectDirector;
 import io.github.anjoismysign.blobdesign.entities.BlockDisplayPreset;
@@ -14,6 +13,7 @@ import io.github.anjoismysign.bloblib.manager.ObjectDirectorData;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class BlockDisplayPresetAssetDirector extends DesignObjectDirector<BlockDisplayPresetAssetProxy> {
     public BlockDisplayPresetAssetDirector(DesignManagerDirector managerDirector) {
@@ -27,9 +27,9 @@ public class BlockDisplayPresetAssetDirector extends DesignObjectDirector<BlockD
         addAdminChildCommand(executorData -> {
             BlobExecutor executor = executorData.executor();
             String[] args = executorData.args();
-            Result<BlobChildCommand> result = executor
+            Optional<BlobChildCommand> result = executor
                     .isChildCommand("placer", executorData.args());
-            return result.isValid() && executor.ifInstanceOfPlayer(executorData.sender(),
+            return result.isPresent() && executor.ifInstanceOfPlayer(executorData.sender(),
                     player -> {
                         if (args.length < 2) {
                             player.sendMessage("Usage: /blockdisplay placer <key>");
